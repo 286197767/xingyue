@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="cn.xingyue.zhiyin"
+    android:versionCode="2"
+    android:versionName="2.0">
+
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+  <application
+      android:label="星月知音"
+      android:icon="@drawable/icon"
+      android:usesCleartextTraffic="true"
+      android:theme="@style/AppTheme"
+      android:allowBackup="true">
+
+    <!-- 原生客户端：连接电脑 → 搜索 → 播放 -->
+    <activity
+        android:name=".MainActivity"
+        android:exported="true"
+        android:launchMode="singleTop"
+        android:configChanges="orientation|screenSize|keyboardHidden|screenLayout"
+        android:windowSoftInputMode="adjustResize">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+
+    <!-- 一起听：朋友发来的 xingyue:// 链接用这个 WebView 页打开 -->
+    <activity
+        android:name=".RoomActivity"
+        android:exported="true"
+        android:launchMode="singleTask"
+        android:configChanges="orientation|screenSize|keyboardHidden|screenLayout"
+        android:windowSoftInputMode="adjustResize">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="xingyue" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

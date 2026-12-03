@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <AssemblyName>MusicBridgeSmtc</AssemblyName>
+    <RootNamespace>MusicBridgeSmtc</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- 不需要打包运行时：用户机器装了 .NET，产物只有几十 KB -->
+    <SelfContained>false</SelfContained>
+    <!-- 双保险：万一任务栏取到的是这个进程，也得有正确图标 -->
+    <ApplicationIcon>..\electron\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+</Project>

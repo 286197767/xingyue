@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星月知音</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 18V6l10-2v12' stroke='%236366f1' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='6.5' cy='18' r='2.5' stroke='%23ec4899' stroke-width='2' fill='none'/%3E%3Ccircle cx='16.5' cy='16' r='2.5' stroke='%23ec4899' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/style.css?v=20261107h" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M9 18V6l10-2v12" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" stroke="url(#g)" stroke-width="2"/><circle cx="16.5" cy="16" r="2.5" stroke="url(#g)" stroke-width="2"/><defs><linearGradient id="g" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs></svg>
+        <div class="brand-text">星月知音<span>XINGYUE</span></div>
+      </div>
+
+      <div class="section-label">账号</div>
+
+      <div class="acc-card" id="acc-netease">
+        <div class="acc-top">
+          <span class="src-dot ne"></span>
+          <span class="acc-name">网易云音乐</span>
+          <span class="acc-state" id="st-netease">未登录</span>
+        </div>
+        <div class="acc-body" id="body-netease">
+          <button class="btn-mini" data-login="netease">扫码登录</button>
+          <button class="btn-text" data-cookie="netease">用 Cookie</button>
+        </div>
+      </div>
+
+      <div class="acc-card" id="acc-qq">
+        <div class="acc-top">
+          <span class="src-dot qq"></span>
+          <span class="acc-name">QQ 音乐</span>
+          <span class="acc-state" id="st-qq">未登录</span>
+        </div>
+        <div class="acc-body" id="body-qq">
+          <button class="btn-mini" data-login="qq">导入登录态</button>
+        </div>
+      </div>
+
+      <div class="acc-card" id="acc-bilibili">
+        <div class="acc-top">
+          <span class="src-dot bi"></span>
+          <span class="acc-name">B 站</span>
+          <span class="acc-state" id="st-bilibili">未登录</span>
+        </div>
+        <div class="acc-body" id="body-bilibili">
+          <button class="btn-mini" data-login="bilibili">扫码登录</button>
+          <button class="btn-text" data-cookie="bilibili">用 Cookie</button>
+        </div>
+      </div>
+
+      <div class="section-label row">
+        <span>我的歌单</span>
+        <button class="btn-text sort-toggle" id="btn-sort" title="开启后可拖动歌单调整顺序">排序模式</button>
+      </div>
+
+      <div class="liked-entry" id="liked-entry" title="播放我收藏的歌">
+        <span class="liked-heart">♥</span>
+        <div style="min-width:0">
+          <div class="pl-name">我喜欢</div>
+          <div class="pl-count" id="liked-count">0 首</div>
+        </div>
+      </div>
+
+      <div class="playlists" id="playlists">
+        <div class="empty-tip">登录后显示各平台歌单</div>
+      </div>
+
+      <button class="settings-entry" id="btn-peers" title="局域网里的其他星月知音">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="13" height="9" rx="1.5"/>
+          <path d="M6 17h5"/>
+          <rect x="17" y="9" width="5" height="11" rx="1.5"/>
+        </svg>
+        <span>设备</span>
+      </button>
+
+      <button class="settings-entry" id="btn-settings" title="快捷键等设置">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 01-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 010-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34h0a1.7 1.7 0 001-1.55V3a2 2 0 014 0v.09a1.7 1.7 0 001 1.55h0a1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87v0a1.7 1.7 0 001.55 1H21a2 2 0 010 4h-.09a1.7 1.7 0 00-1.55 1z"/>
+        </svg>
+        <span>设置</span>
+      </button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="sb-toggle" id="sb-toggle" aria-label="打开侧栏" title="歌单与账号">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="kw" type="text" placeholder="搜索歌曲/歌手；B站可粘贴视频链接或 BV 号" autocomplete="off" />
+          <button id="btn-search" class="btn-search">搜索</button>
+        </div>
+        <div class="tabs" id="src-tabs">
+          <button data-src="all" class="active">全部</button>
+          <button data-src="netease">网易云</button>
+          <button data-src="qq">QQ音乐</button>
+          <button data-src="bilibili">B站</button>
+        </div>
+      </header>
+
+      <section class="list-head">
+        <div class="col-idx">#</div>
+        <div class="col-title">标题</div>
+        <div class="col-album">专辑</div>
+        <div class="col-src">来源</div>
+        <div class="col-dur">时长</div>
+        <div></div>
+      </section>
+      <section class="list" id="list">
+        <div class="empty-tip big">
+          <div class="empty-emoji">🎧</div>
+          <p>搜一首歌开始吧。两个平台的会员权益会各自生效，<br/>某一首在 A 平台没版权时，会自动去 B 平台找同一首。</p>
+        </div>
+      </section>
+      <!-- 歌词居中模式：歌词移动到这里，右侧只剩播放队列 -->
+      <section class="lyric-center hidden" id="lyric-center"></section>
+    </main>
+
+    <aside class="right-panel">
+      <div class="rp-tabs">
+        <button data-panel="lyric" class="active">歌词</button>
+        <button data-panel="queue">队列 <span id="queue-count">0</span></button>
+        <button id="btn-layout" class="layout-btn" title="把歌词放大放到中间，播放队列移到右侧">歌词居中</button>
+      </div>
+      <div class="lyric" id="lyric"><div class="lyric-empty">播放后显示歌词</div></div>
+      <button class="lyric-back" id="lyric-back" type="button">↓ 回到当前歌词</button>
+      <div class="queue hidden" id="queue"></div>
+    </aside>
+  </div>
+
+  <div class="room-bar hidden" id="room-bar">
+    <span class="rb-dot"></span>
+    <span id="room-bar-txt">一起听中</span>
+    <button id="room-exit" type="button">退出</button>
+  </div>
+
+  <footer class="player">
+    <div class="np-info">
+      <div class="np-cover" id="np-cover"><span>♪</span></div>
+      <div class="np-meta">
+        <div class="np-title" id="np-title">未在播放</div>
+        <div class="np-sub" id="np-sub">
+          <span class="src-badge hidden" id="np-src"></span>
+          <span id="np-artist">—</span>
+        </div>
+      </div>
+      <button class="icon-btn np-like" id="btn-like" title="收藏到「我喜欢」" aria-label="收藏到我喜欢">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="like-path" d="M12 20.4S4.6 15.7 2.9 11.4C1.5 7.9 3.4 4.8 6.6 4.8c2 0 3.5 1.1 4.2 2.4l1.2 2.2 1.2-2.2c.7-1.3 2.2-2.4 4.2-2.4 3.2 0 5.1 3.1 3.7 6.6C19.4 15.7 12 20.4 12 20.4z"/>
+        </svg>
+      </button>
+      <button class="icon-btn np-share" id="btn-share" title="分享给朋友听" aria-label="分享给朋友">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
+        </svg>
+      </button>
+      <button class="icon-btn np-listen" id="btn-listen" title="和朋友一起听" aria-label="一起听">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 14v-2a8 8 0 0 1 16 0v2"/>
+          <path d="M4 14a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2zM20 14a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="center-ctrl">
+      <div class="btns">
+        <button class="icon-btn" id="btn-prev" title="上一首">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2v14H7zM20 5v14l-9-7z"/></svg>
+        </button>
+        <button class="icon-btn play" id="btn-play" title="播放/暂停">
+          <svg id="ico-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="ico-pause" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-next" title="下一首">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15 5h2v14h-2zM4 5l9 7-9 7z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-loop" title="循环模式">
+          <svg id="ico-loop-list" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+          <svg id="ico-loop-one" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/><path d="M11 10l2-1.5V15" stroke-width="1.8"/></svg>
+          <svg id="ico-loop-shuffle" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </button>
+      </div>
+      <div class="progress-row">
+        <span class="t" id="cur-time">0:00</span>
+        <div class="bar" id="bar">
+          <div class="bar-bg"></div>
+          <div class="bar-fill" id="bar-fill"></div>
+          <div class="bar-dot" id="bar-dot"></div>
+        </div>
+        <span class="t" id="dur-time">0:00</span>
+      </div>
+    </div>
+
+    <div class="right-ctrl">
+      <select id="quality" title="音质">
+        <option value="auto">自动</option>
+        <option value="lossless">无损</option>
+        <option value="exhigh">极高</option>
+        <option value="higher">较高</option>
+        <option value="standard">标准</option>
+      </select>
+      <div class="vol" id="vol-wrap">
+        <button class="vol-btn" id="vol-btn" title="静音（M）" aria-label="静音">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.5h3.2L12 6v12L7.2 14.5H4z" fill="currentColor" stroke="none"/>
+            <path class="vw-1" d="M15.4 9.6a4.2 4.2 0 010 4.8"/>
+            <path class="vw-2" d="M18.2 7.4a7.6 7.6 0 010 9.2"/>
+            <path class="vm-x" d="M15.4 9.6l4.4 4.8M19.8 9.6l-4.4 4.8"/>
+          </svg>
+        </button>
+        <input type="range" id="vol" min="0" max="100" step="1" value="80" aria-label="音量" title="拖动调音量，滚轮微调" />
+        <span class="vol-num" id="vol-num" title="当前音量，点击在 100% / 50% 之间切换">80</span>
+      </div>
+    </div>
+  </footer>
+
+  <audio id="audio" preload="auto"></audio>
+
+  <!-- 网易云扫码弹窗 -->
+  <div class="modal hidden" id="modal-qr">
+    <div class="modal-card">
+      <button class="modal-close" data-close="qr">×</button>
+      <h3 id="qr-title">扫码登录</h3>
+      <p class="modal-sub" id="qr-sub"></p>
+      <div class="qr-box" id="qr-box"><div class="qr-loading">正在生成二维码…</div></div>
+      <div class="qr-state" id="qr-state"></div>
+      <button class="btn-text center" id="qr-refresh">刷新二维码</button>
+    </div>
+  </div>
+
+  <!-- Cookie 导入弹窗 -->
+  <div class="modal hidden" id="modal-cookie">
+    <div class="modal-card wide">
+      <button class="modal-close" data-close="cookie">×</button>
+      <h3 id="cookie-title">导入登录态</h3>
+      <p class="modal-sub" id="cookie-sub"></p>
+      <div class="steps" id="cookie-steps"></div>
+      <textarea id="cookie-input" placeholder="在这里粘贴 Cookie（形如 a=1; b=2; …）"></textarea>
+      <div class="modal-actions">
+        <span class="modal-msg" id="cookie-msg"></span>
+        <button class="btn-primary" id="cookie-save">保存并验证</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗（快捷键 + 一起听开关） -->
+  <div class="modal hidden" id="modal-settings">
+    <div class="modal-card wide">
+      <button class="modal-close" data-close="settings">×</button>
+      <h3>设置</h3>
+      <label class="set-row" title="关掉后一起听房间立即失效，朋友打不开；单曲分享不受影响">
+        <input type="checkbox" id="listen-switch" checked />
+        <span>允许「一起听」<small>关闭后房间链接立即失效；切歌时朋友会自动跟过来、从头完整听；点 ⟰ 才对齐你的进度</small></span>
+      </label>
+      <h3>快捷键</h3>
+      <p class="modal-sub">点击按键框后按下新组合键即可替换；Esc 取消，Backspace 清除绑定。冲突时原动作会被腾出位置。</p>
+      <label class="hk-global" title="注册为系统级快捷键，应用最小化或失焦时也能触发">
+        <input type="checkbox" id="hk-global" checked />
+        <span>在系统全局生效（应用在后台也能按）<small>带 Ctrl / Alt / Shift 的组合或 F1~F12 才能全局；纯按键（空格、字母）只在窗口内生效，否则会抢掉系统输入</small></span>
+      </label>
+      <div class="hk-list" id="hk-list"></div>
+      <div class="modal-actions">
+        <span class="hk-hint">空格、方向键等组合只在搜索框外生效；媒体专用键（播放/暂停/切歌）不占这里，始终可用</span>
+        <button class="btn-text" id="hk-reset">恢复默认</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<div class="modal hidden" id="modal-peers">
+  <div class="modal-card wide">
+    <button class="modal-close" data-close="peers">×</button>
+    <div class="modal-title">局域网设备</div>
+    <p class="modal-sub">同一 WiFi 下的其他星月知音。可以看它们在放什么、把歌交给它们，或者跟着它们的进度听。</p>
+    <div class="peer-self">
+      <span>本机名字</span>
+      <input id="peer-name" maxlength="32" spellcheck="false" placeholder="给这台机器起个名字" />
+      <button class="btn-mini" id="peer-name-save" type="button">保存</button>
+    </div>
+    <div class="peer-list" id="peer-list">
+      <div class="empty-tip">还没有发现设备，点右下角「扫描局域网」试试</div>
+    </div>
+    <div class="modal-actions">
+      <span class="modal-msg" id="peer-msg"></span>
+      <button class="modal-btn ghost" id="peer-scan" type="button">扫描局域网</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="share-modal">
+  <div class="modal-card">
+    <div class="modal-title" id="modal-title">分享给朋友</div>
+    <div class="modal-sub" id="share-song">—</div>
+    <div class="share-field">
+      <input id="share-link" readonly spellcheck="false" />
+      <button id="share-copy" type="button">复制</button>
+    </div>
+    <div class="modal-note" id="share-note"></div>
+    <div class="join-row hidden" id="join-row">
+      <input id="join-input" placeholder="粘贴朋友的房间链接，例：https://xxx/room/ab12cd" spellcheck="false" />
+      <button id="join-go" type="button">加入</button>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn ghost hidden" id="share-regen" type="button">换个新链接</button>
+      <button class="modal-btn ghost hidden" id="share-join" type="button">连接房间</button>
+      <button class="modal-btn ghost" id="share-close" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+<div class="sb-mask" id="sb-mask"></div>
+<!-- 脚本必须放在所有 DOM 之后：app.js 一加载就抓元素绑事件，抓不到就会抛错并中断后面所有绑定 -->
+<script src="/player.js?v=20261203f"></script>
+<script src="/app.js?v=20261203f"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+# ---- 依赖 ----
+node_modules/
+
+# ---- 构建产物（都是可再生的，体积很大）----
+dist/
+dist-*/
+setup/
+setup[0-9]*/
+release/
+installer/
+.pack/
+.tmpmirror/
+smtc/bin/
+smtc/obj/
+android/build/
+android/*.apk
+*.exe
+*.msi
+*.dmg
+*.AppImage
+
+# ---- 运行时数据：绝对不能提交 ----
+# 里面是 cookies.json（QQ/网易云登录凭据）、shares.json、liked.json 等。
+# 泄露等于把账号送人。
+data/
+!data/.gitkeep
+
+# ---- 日志与临时文件 ----
+*.log
+.build-*.log
+_last_*.txt
+edge-open.txt
+*.tmp
+*.bak
+*.bak-*
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本地环境 ----
+.env
+.env.local
+*.local
+
+# ---- 测试产物 ----
+coverage/
+playwright-report/
+test-results/

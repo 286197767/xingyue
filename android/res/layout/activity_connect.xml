@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:gravity="center"
+      android:paddingLeft="28dp"
+      android:paddingRight="28dp"
+      android:paddingTop="72dp"
+      android:paddingBottom="40dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/connect_title"
+        android:textColor="@color/accent"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/connect_sub"
+        android:textColor="@color/text2"
+        android:textSize="13sp"
+        android:gravity="center" />
+
+    <EditText
+        android:id="@+id/addr"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="40dp"
+        android:background="@color/panel"
+        android:hint="@string/connect_hint"
+        android:textColor="@color/text"
+        android:textColorHint="@color/text3"
+        android:textSize="14sp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:inputType="textUri"
+        android:singleLine="true"
+        android:autofillHints="" />
+
+    <Button
+        android:id="@+id/go"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="14dp"
+        android:text="@string/connect_go"
+        android:textColor="#0B0E14"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:backgroundTint="@color/accent" />
+
+    <TextView
+        android:id="@+id/err"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:textColor="@color/danger"
+        android:textSize="12.5sp"
+        android:gravity="center"
+        android:visibility="gone" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp"
+        android:text="电脑和手机连同一个 WiFi，在电脑上打开星月知音，地址就是 http://电脑IP:7788\n电脑 IP 可以在应用的「设备」面板里看到"
+        android:textColor="@color/text3"
+        android:textSize="11.5sp"
+        android:lineSpacingExtra="4dp"
+        android:gravity="center" />
+  </LinearLayout>
+</ScrollView>

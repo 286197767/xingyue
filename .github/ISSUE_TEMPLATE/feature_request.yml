@@ -1,0 +1,42 @@
+name: 功能建议
+description: 想要某个新能力，或者觉得某处用着别扭
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先说明「你想解决什么问题」，再说「你想要什么功能」——
+        前者能引出多种实现方案，后者容易把讨论锁死。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题
+      placeholder: |
+        我的笔记本接显示器时，锁屏后按键盘上的播放键没反应，
+        得先亮屏再按一次才行。
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你设想的方式（可选）
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 你试过或考虑过的替代方案（可选）
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 截图、其他播放器是怎么做的、相关 Issue 链接等
+    validations:
+      required: false

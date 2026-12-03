@@ -1,0 +1,93 @@
+{
+  "name": "xingyue-zhiyin",
+  "productName": "星月知音",
+  "version": "1.4.0",
+  "description": "星月知音 - 网易云 / QQ音乐 / B站 三平台互通播放器",
+  "author": "星月知音",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "node scripts/pack-win.js",
+    "build:smtc": "dotnet build smtc/MusicBridgeSmtc.csproj -c Release",
+    "build:installer": "node scripts/build-installer.js",
+    "typecheck": "tsc --noEmit",
+    "test:player": "node scripts/test-player.js",
+    "test:arch": "node scripts/test-arch.js",
+    "test:db": "node scripts/test-db.js",
+    "test:peers": "node scripts/test-peers.js",
+    "test": "node scripts/test-player.js && node scripts/test-arch.js && node scripts/test-db.js && node scripts/test-peers.js",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
+    "electron-packager": "^17.1.2",
+    "playwright-core": "^1.65.0",
+    "typescript": "^7.0.2"
+  },
+  "build": {
+    "appId": "com.xingyue.zhiyin",
+    "productName": "星月知音",
+    "asar": false,
+    "directories": {
+      "output": "setup",
+      "buildResources": "electron"
+    },
+    "files": [
+      "electron/**",
+      "lib/**",
+      "routes/**",
+      "public/**",
+      "server.js",
+      "share-server.js",
+      "config.js",
+      "package.json",
+      "data/cloudflared.exe",
+      "!**/*.md",
+      "!electron/icon256.png"
+    ],
+    "extraResources": [
+      {
+        "from": ".pack/smtc",
+        "to": "smtc"
+      }
+    ],
+    "win": {
+      "icon": "electron/icon.ico",
+      "artifactName": "星月知音-Setup-${version}.${ext}",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "星月知音",
+      "uninstallDisplayName": "星月知音",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "win32metadata": {
+    "CompanyName": "星月知音",
+    "FileDescription": "星月知音 - 网易云 / QQ音乐 / B站 三平台互通播放器",
+    "ProductName": "星月知音",
+    "InternalName": "XingyueZhiyin",
+    "OriginalFilename": "星月知音.exe"
+  }
+}

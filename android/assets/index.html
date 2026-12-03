@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星月知音 · 一起听</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: -apple-system, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", sans-serif;
+    color: #eef1f7;
+    background: radial-gradient(120% 90% at 50% 0%, #23324f 0%, #141b2c 45%, #0b0e16 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100%; padding: 30px 22px; overflow-y: auto;
+  }
+  .logo {
+    font-size: 34px; font-weight: 800; letter-spacing: 2px;
+    background: linear-gradient(120deg,#7aa2ff,#b98cff,#ff9ad5);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { margin-top: 10px; font-size: 13px; color: #93a0b8; text-align: center; line-height: 1.7; }
+  .box { width: 100%; max-width: 420px; margin-top: 34px; }
+  .box input {
+    width: 100%; padding: 15px 16px; font-size: 14px; color: #eef1f7;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 14px; outline: none;
+  }
+  .box input:focus { border-color: #7aa2ff; }
+  .box button {
+    width: 100%; margin-top: 14px; padding: 15px 0; font-size: 15.5px; font-weight: 700;
+    color: #10131f; border: none; border-radius: 14px; cursor: pointer;
+    background: linear-gradient(135deg,#7aa2ff,#b98cff);
+    box-shadow: 0 12px 30px rgba(122,162,255,.35);
+  }
+  .box button:active { filter: brightness(1.08); }
+  .err { display: none; margin-top: 10px; font-size: 12.5px; color: #ff9a9a; text-align: center; }
+  .recent { width: 100%; max-width: 420px; margin-top: 30px; }
+  .recent h4 { margin: 0 0 10px; font-size: 12px; color: #5c6880; font-weight: 600; letter-spacing: 1px; }
+  .rc {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.05); border-radius: 12px; padding: 11px 13px; margin-bottom: 8px; cursor: pointer;
+  }
+  .rc:active { background: rgba(255,255,255,.1); }
+  .rc .name { flex: 1; min-width: 0; font-size: 13px; color: #c3cee4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rc .del { flex: none; color: #5c6880; font-size: 16px; padding: 2px 6px; }
+  .tip { margin-top: 30px; font-size: 11.5px; color: #5c6880; text-align: center; line-height: 1.8; }
+  .tip b { color: #8ea0c4; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="logo">星月知音</div>
+  <div class="sub">把朋友发来的「一起听」链接贴进来<br>就能和 TA 听同一首歌</div>
+  <div class="box">
+    <input id="link" placeholder="粘贴房间链接，如 https://xxx/room/ab12cd" spellcheck="false" autocapitalize="off">
+    <button id="go">开始一起听</button>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="recent" id="recent"></div>
+  <div class="tip">
+    链接从 TA 的星月知音「一起听」弹窗里复制（QQ、微信里直接转发即可）<br>
+    <b>TA 切歌你会自动跟过去、从头开始</b>，一首歌能完整听完；想和 TA 同一秒时点 ⟰
+  </div>
+<script>
+(function () {
+  var input = document.getElementById('link');
+  var go = document.getElementById('go');
+  var err = document.getElementById('err');
+  var recentBox = document.getElementById('recent');
+  var KEY = 'xy-recent';
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 5))); } catch (e) {}
+  }
+  function fmtName(u) {
+    var m = u.match(/^https?:\/\/([^/]+)\/room\/([a-f0-9]+)/i);
+    if (!m) return u;
+    return m[1].replace(/\.trycloudflare\.com$/i, '') + ' · 房间 ' + m[2];
+  }
+  function render() {
+    var list = load();
+    recentBox.innerHTML = '';
+    if (!list.length) return;
+    var h = document.createElement('h4');
+    h.textContent = '最近连接';
+    recentBox.appendChild(h);
+    list.forEach(function (u) {
+      var row = document.createElement('div');
+      row.className = 'rc';
+      var name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = fmtName(u);
+      var del = document.createElement('div');
+      del.className = 'del';
+      del.textContent = '×';
+      del.onclick = function (e) {
+        e.stopPropagation();
+        save(load().filter(function (x) { return x !== u; }));
+        render();
+      };
+      row.appendChild(name);
+      row.appendChild(del);
+      row.onclick = function () { location.href = u; };
+      recentBox.appendChild(row);
+    });
+  }
+  function enter(u) {
+    var list = load().filter(function (x) { return x !== u; });
+    list.unshift(u);
+    save(list);
+    location.href = u;
+  }
+  function tryGo() {
+    var v = input.value.trim();
+    var m = v.match(/^(https?:\/\/[^/\s]+\/room\/[a-f0-9]{4,12})/i);
+    if (m) {
+      err.style.display = 'none';
+      enter(m[1]);
+    } else {
+      err.textContent = '链接不太对，应该长这样：https://xxx/room/ab12cd（让朋友重新复制一份）';
+      err.style.display = 'block';
+    }
+  }
+  go.onclick = tryGo;
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.keyCode === 13) tryGo();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

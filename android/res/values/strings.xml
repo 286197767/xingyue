@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">星月知音</string>
+  <string name="connect_title">星月知音</string>
+  <string name="connect_sub">填电脑的地址，手机上就能听</string>
+  <string name="connect_hint">192.168.31.249:7788</string>
+  <string name="connect_go">连接</string>
+  <string name="search_hint">搜索歌曲 / 歌手</string>
+  <string name="search_go">搜索</string>
+  <string name="not_playing">未在播放</string>
+</resources>

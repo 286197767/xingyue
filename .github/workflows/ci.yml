@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  check:
+    name: 类型检查 + 自检
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # --ignore-scripts 跳过 electron 的二进制下载（CI 用不到，
+      # 能省一两分钟）；qrcode 是唯一的运行时依赖。
+      - name: 安装依赖
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: 语法检查（关键文件）
+        run: |
+          for f in server.js share-server.js config.js lib/*.js routes/*.js; do
+            node --check "$f" || exit 1
+          done
+
+      - name: 类型检查
+        run: npm run typecheck
+
+      - name: 后端自检
+        run: npm test

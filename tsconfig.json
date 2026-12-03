@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "lib": ["ES2023", "DOM"],
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["node"]
+  },
+  "include": ["lib/**/*.js", "routes/**/*.js", "server.js", "share-server.js", "config.js"],
+  "exclude": [
+    "node_modules",
+    "public",
+    "scripts",
+    "dist",
+    "setup*",
+    ".pack",
+    ".tmpmirror",
+    "lib/qqsign.js"
+  ]
+}
